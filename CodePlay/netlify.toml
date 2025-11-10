@@ -1,0 +1,6 @@
+[build]
+  # No build step; purely static + functions
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CodePlay — Learn & Run Code</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <canvas id="bg-orbs" aria-hidden="true"></canvas>
+
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+   
+  <!-- Monaco (VS Code editor) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+  <!-- Pyodide (Python) -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+
+  <!-- CheerpJ (Java runtime in WASM) - still included for parity, but unused now -->
+  <script src="https://cjrtnc.leaningtech.com/cheerpj.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container headwrap">
+      <div class="brand">
+        <div class="cp-logo">CP</div>
+            <div>
+
+                  <div class="cp-title"><span>Code</span> <span>Play</span></div>
+      
+
+          <p1 class="cp-tagline">"Your Coding Playground — One Platform, Many Languages."</p1>
+          
+        </div>
+      </div>
+    </div>
+ 
+
+    <!-- Language buttons (under header) -->
+    <nav class="container lang-nav">
+      <button class="chip pill py"     data-target="python">Python</button>
+      <button class="chip pill html"   data-target="html">HTML + CSS</button>
+      <button class="chip pill c"      data-target="c">C</button>
+      <button class="chip pill cpp"    data-target="cpp">C++</button>
+      <button class="chip pill java"   data-target="java">Java</button>
+      <button class="chip pill csharp" data-target="csharp">C#</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Scrollable wrapper that contains ALL language cards vertically -->
+    <div class="language-cards-wrapper" id="cardsWrapper">
+
+      <!-- Python -->
+      <section id="card-python" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title py">Python</h2>
+          <p class="desc python">A versatile, beginner-friendly programming language known for simplicity and wide use in web, data, AI, and automation.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+              <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="python"></select>
+            </label>
+            <span class="status" id="status-python"></span>
+          </div>
+          <div class="editor" id="editor-python" aria-label="Python code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="python">Run ▶</button>
+            <button class="reset-btn" data-reset="python">Reset</button>
+          </div>
+          <pre class="output" id="out-python" aria-live="polite"></pre>
+        </div>
+      </section>
+
+      <!-- HTML (+ CSS combined) -->
+      <section id="card-html" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title html">HTML + CSS</h2>
+          <p class="desc html">The core languages of the web: HTML structures content, while CSS styles and designs it.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+              <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="html"></select>
+            </label>
+            <span class="status" id="status-html"></span>
+          </div>
+          <div class="editor" id="editor-html" aria-label="HTML code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="html">Run ▶</button>
+            <button class="reset-btn" data-reset="html">Reset</button>
+          </div>
+          <!-- Live preview iframe (white bg) -->
+          <div class="preview"><iframe id="out-html" sandbox="allow-scripts"></iframe></div>
+        </div>
+      </section>
+
+      <!-- C -->
+      <section id="card-c" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title c">C</h2>
+          <p class="desc c">A powerful, low-level language used for system programming and building operating systems.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+              <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="c"></select>
+            </label>
+            <span class="status" id="status-c"></span>
+          </div>
+          <div class="editor tall" id="editor-c" aria-label="C code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="c">Run ▶</button>
+            <button class="reset-btn" data-reset="c">Reset</button>
+          </div>
+          <pre class="output" id="out-c" aria-live="polite"></pre>
+          <p class="note">Runs on JDoodle API.</p>
+        </div>
+      </section>
+
+      <!-- C++ -->
+      <section id="card-cpp" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title cpp">C++</h2>
+          <p class="desc cpp">An extension of C with object-oriented features, widely used for performance-critical applications like games and engines.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+              <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="cpp"></select>
+            </label>
+            <span class="status" id="status-cpp"></span>
+          </div>
+          <div class="editor tall" id="editor-cpp" aria-label="C++ code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="cpp">Run ▶</button>
+            <button class="reset-btn" data-reset="cpp">Reset</button>
+          </div>
+          <pre class="output" id="out-cpp" aria-live="polite"></pre>
+          <p class="note">Runs on JDoodle API.</p>
+        </div>
+      </section>
+
+      <!-- Java -->
+      <section id="card-java" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title java">Java</h2>
+        <p class="desc java">A robust, cross-platform language known for "write once, run anywhere," popular in enterprise, Android, and web apps.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+             <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="java"></select>
+            </label>
+            <span class="status" id="status-java"></span>
+          </div>
+          <div class="editor tall" id="editor-java" aria-label="Java code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="java">Run ▶</button>
+            <button class="reset-btn" data-reset="java">Reset</button>
+          </div>
+          <pre class="output" id="out-java" aria-live="polite"></pre>
+          <p class="note">Runs on JDoodle API.</p>
+        </div>
+      </section>
+
+      <!-- C# -->
+      <section id="card-csharp" class="lang-card">
+        <div class="card-head">
+          <h2 class="lang-title csharp">C#</h2>
+          <p class="desc csharp">A modern, object-oriented language from Microsoft, mainly for Windows apps, games, and enterprise solutions.</p>
+        </div>
+        <div class="runner">
+          <div class="row">
+            <label class="select-wrap">
+             <p class="example-label">Example Programs:</p>
+
+              <select class="example-select" data-lang="csharp"></select>
+            </label>
+            <span class="status" id="status-csharp"></span>
+          </div>
+          <div class="editor tall" id="editor-csharp" aria-label="C# code editor"></div>
+          <div class="actions">
+            <button class="run-btn" data-run="csharp">Run ▶</button>
+            <button class="reset-btn" data-reset="csharp">Reset</button>
+          </div>
+          <pre class="output" id="out-csharp" aria-live="polite"></pre>
+          <p class="note">Runs on JDoodle API.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footwrap">
+      <div class="brand mini">
+        <div class="cp-logo">CP</div><div class="cp-title">CodePlay</div>
+      </div>
+      <p class="muted">© <span id="year"></span> CodePlay.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
